@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0, user-scalable=no" />
+<title>AR.js Marker — 水色の球体デモ</title>
+
+<!-- A-Frame -->
+<script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+<!-- AR.js for A-Frame (marker-based) -->
+<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+
+<style>
+body { margin: 0; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+#hint {
+position: fixed; left: 10px; top: 10px;
+background: rgba(0,0,0,0.55); color: #fff;
+padding: 8px 12px; border-radius: 6px; font-size: 13px;
+z-index: 10;
+}
+</style>
+</head>
+<body>
+<div id="hint">マーカーをカメラにかざしてください。</div>
+
+<!-- A-Frame scene with AR.js -->
+<a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+<a-assets>
+<!-- ここに外部モデルやテクスチャがあれば事前に登録できる -->
+</a-assets>
+<!-- === マーカー === -->
+<a-marker type="pattern" url="<https://makanae.github.io/arjs-marker-demo/marker.patt>">
+  <!-- 水色の球体（マーカー中心の少し上に出る） -->
+  <a-sphere position="0 0.45 0" radius="0.35" segments-width="32" segments-height="24"
+            material="color: #8EDFF6; metalness: 0.2; roughness: 0.4; opacity: 0.98;">
+  </a-sphere>
+
+  <!-- ライトで少し陰影をつける -->
+  <a-entity light="type: directional; intensity: 0.8" position="-1 2 1"></a-entity>
+  <a-entity light="type: ambient; intensity: 0.4"></a-entity>
+</a-marker>
+
+<!-- フォールバック：hiroマーカーでも動作確認できるようにしておく -->
+<a-marker preset="hiro">
+  <a-sphere position="0 0.45 0" radius="0.35"
+            material="color: #8EDFF6; metalness: 0.2; roughness: 0.4;"></a-sphere>
+</a-marker>
+
+<!-- カメラ -->
+<a-entity camera></a-entity>
+
+</a-scene>
+</body>
+</html>
